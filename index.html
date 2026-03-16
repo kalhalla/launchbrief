@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaunchBrief — AI-Powered Book Launch Intelligence for KDP Authors</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1614;
+    --cream: #faf6f1;
+    --warm: #f0e8dc;
+    --gold: #c4954a;
+    --gold-light: #d4ad6a;
+    --gold-pale: #f5e6cc;
+    --rose: #b85c5c;
+    --rose-deep: #943f3f;
+    --sage: #6b7c6b;
+    --slate: #4a4640;
+    --muted: #8a847c;
+    --kill-red: #c0392b;
+    --kill-bg: #fdf2f0;
+    --scale-green: #27774a;
+    --scale-bg: #f0f7f2;
+    --watch-amber: #b8860b;
+    --watch-bg: #fef9ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* === NAV === */
+  .nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(250, 246, 241, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--ink);
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    background: linear-gradient(170deg, var(--cream) 0%, var(--warm) 50%, #ede3d4 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4954a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-pale);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+    position: relative;
+    background: rgba(250, 246, 241, 0.6);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--slate);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--cream);
+    background: var(--ink);
+    padding: 1rem 2.4rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    position: relative;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196, 149, 74, 0.2);
+  }
+
+  .hero-proof {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    position: relative;
+  }
+
+  /* === SECTION LAYOUT === */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--slate);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  /* === PROBLEM SECTION === */
+  .problem {
+    background: var(--cream);
+    border-top: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .problem-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  .problem-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .problem-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+
+  .problem-card p {
+    font-size: 0.92rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* === ACOS REVEAL === */
+  .acos-section {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .acos-section .section-label { color: var(--gold-light); }
+  .acos-section .section-title { color: var(--cream); }
+  .acos-section .section-desc { color: rgba(250, 246, 241, 0.7); }
+
+  .acos-demo {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 600px;
+  }
+
+  .acos-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.95rem;
+  }
+
+  .acos-row:last-child { border-bottom: none; }
+
+  .acos-label { color: rgba(250, 246, 241, 0.6); }
+  .acos-value { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+  .acos-value.red { color: #e74c3c; }
+  .acos-value.green { color: #2ecc71; }
+  .acos-value.gold { color: var(--gold-light); }
+
+  .acos-verdict {
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .acos-verdict.kill {
+    background: rgba(231, 76, 60, 0.15);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+  }
+
+  .acos-verdict.scale {
+    background: rgba(46, 204, 113, 0.15);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    color: #2ecc71;
+  }
+
+  /* === WHAT YOU GET === */
+  .features {
+    background: linear-gradient(180deg, var(--cream) 0%, var(--warm) 100%);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 10px;
+    padding: 1.8rem;
+  }
+
+  .feature-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .feature-card p {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* === PRICING === */
+  .pricing {
+    background: var(--cream);
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .pricing .section-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .price-card {
+    background: white;
+    border: 2px solid var(--gold-pale);
+    border-radius: 16px;
+    padding: 3rem;
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .price-amount span {
+    font-size: 1.2rem;
+    color: var(--muted);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+  }
+
+  .price-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .price-features {
+    text-align: left;
+    margin-bottom: 2.5rem;
+  }
+
+  .price-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.5rem 0;
+    font-size: 0.92rem;
+    color: var(--slate);
+  }
+
+  .price-feature::before {
+    content: '✓';
+    color: var(--scale-green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .price-cta {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--cream);
+    background: var(--ink);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .price-cta:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .price-note {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* === SIGNUP / EMAIL CAPTURE === */
+  .signup-section {
+    background: linear-gradient(170deg, var(--warm) 0%, #ede3d4 100%);
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+
+  .signup-section .section-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .signup-box {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 16px;
+    padding: 3rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .signup-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .signup-box p {
+    font-size: 0.92rem;
+    color: var(--slate);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  /* Kit form overrides */
+  .signup-box .formkit-form {
+    max-width: 100% !important;
+  }
+
+  .signup-box .formkit-input {
+    background: var(--cream) !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    border-radius: 8px !important;
+    padding: 14px 16px !important;
+    font-family: 'Source Sans 3', sans-serif !important;
+    font-size: 15px !important;
+    color: var(--ink) !important;
+  }
+
+  .signup-box .formkit-input:focus {
+    border-color: var(--gold) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(196, 149, 74, 0.15) !important;
+  }
+
+  .signup-box .formkit-submit {
+    background: var(--ink) !important;
+    border-radius: 8px !important;
+    font-family: 'Source Sans 3', sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .signup-box .formkit-submit:hover {
+    background: var(--gold) !important;
+  }
+
+  .signup-box .formkit-submit span {
+    padding: 14px 28px !important;
+  }
+
+  .signup-box .formkit-powered-by-convertkit-container {
+    display: none !important;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    background: var(--ink);
+    color: rgba(250, 246, 241, 0.5);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.82rem;
+  }
+
+  .footer a {
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  /* === ANIMATIONS === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .nav { padding: 0.8rem 1.2rem; }
+    .nav-logo { font-size: 1.1rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .hero { padding: 6rem 1.2rem 3rem; }
+    .acos-demo { padding: 1.5rem; }
+    .price-card { padding: 2rem; }
+    .signup-box { padding: 2rem; }
+    .problem-grid, .features-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  ::selection { background: rgba(196, 149, 74, 0.25); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">Launch<span>Brief</span></a>
+  <a href="#signup" class="nav-cta">Get Launch Strategy Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">AI-Powered Launch Intelligence</div>
+  <h1>Your Amazon Dashboard Is <em>Lying</em> About Your Ad Spend</h1>
+  <p class="hero-sub">LaunchBrief generates a complete launch strategy for your next KDP book — with the one metric Amazon hides from you baked into every recommendation.</p>
+  <a href="#signup" class="hero-cta">Get Free Launch Strategy Tips →</a>
+  <p class="hero-proof">Built by an author publishing 15–20 books/month across multiple pen names.</p>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label reveal">The Problem</div>
+    <h2 class="section-title reveal">Three things killing your launch ROI</h2>
+    <p class="section-desc reveal">Most KDP authors lose money in their first 30 days — not because their books are bad, but because they're making decisions with incomplete data.</p>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">📊</div>
+        <h3>Amazon hides your real ACOS</h3>
+        <p>The dashboard excludes Kindle Unlimited page-read revenue. A campaign showing 80% ACOS might actually be running at 45% once you factor in KU reads. You're killing winners.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🎯</div>
+        <h3>Flat keyword bidding burns cash</h3>
+        <p>Bidding equally on all keywords ignores how Amazon's algorithm works during launch week. The first 72 hours need a tiered strategy — low-competition wins first, high-volume later.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">📂</div>
+        <h3>Wrong categories, right book</h3>
+        <p>You're picking categories based on relevance. You should be picking them based on rank velocity — how many sales it takes to hit #1. The bestseller tag is a discovery engine. Use it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACOS REVEAL -->
+<section class="acos-section">
+  <div class="container">
+    <div class="section-label reveal">The Hidden Metric</div>
+    <h2 class="section-title reveal">KU-Adjusted ACOS changes everything</h2>
+    <p class="section-desc reveal">Amazon's ad dashboard shows you one number. The real number — once you account for Kindle Unlimited page reads — tells a completely different story.</p>
+
+    <div class="acos-demo reveal">
+      <div class="acos-row">
+        <span class="acos-label">Amazon Reports</span>
+        <span class="acos-value red">ACOS: 78%</span>
+      </div>
+      <div class="acos-row">
+        <span class="acos-label">KU Page-Read Revenue</span>
+        <span class="acos-value gold">+$142.30</span>
+      </div>
+      <div class="acos-row">
+        <span class="acos-label">KU Revenue Percentage</span>
+        <span class="acos-value gold">42%</span>
+      </div>
+      <div class="acos-row" style="border-bottom: none;">
+        <span class="acos-label">True ACOS (KU-Adjusted)</span>
+        <span class="acos-value green">45.2%</span>
+      </div>
+
+      <div class="acos-verdict kill" style="margin-bottom: 0.8rem;">
+        ✕ &nbsp;Amazon says: Kill this campaign (78% ACOS)
+      </div>
+      <div class="acos-verdict scale">
+        ✓ &nbsp;Reality: Scale this campaign (45% true ACOS)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="features">
+  <div class="container">
+    <div class="section-label reveal">What You Get</div>
+    <h2 class="section-title reveal">Ten sections. One brief. Zero guesswork.</h2>
+    <p class="section-desc reveal">Every LaunchBrief launch pack is tailored to your book, your genre, your series position, and your budget.</p>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-number">01</div>
+        <h3>Market Positioning</h3>
+        <p>Where your book sits in the competitive landscape and how to position it for maximum visibility.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">02</div>
+        <h3>Comp Title Mapping</h3>
+        <p>The books your readers are already buying — and how to appear alongside them in Amazon's recommendations.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">03</div>
+        <h3>Blurb Variants</h3>
+        <p>Three blurb versions optimised for different reader triggers — emotional, plot-driven, and trope-forward.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">04</div>
+        <h3>Tiered AMS Keywords</h3>
+        <p>A three-tier keyword architecture sequenced across 30 days — not a flat list of suggestions.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">05</div>
+        <h3>Category Strategy</h3>
+        <p>Categories ranked by rank velocity, not just relevance. Where you can actually hit #1 with launch-week sales.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">06</div>
+        <h3>KU-Adjusted ACOS Targets</h3>
+        <p>Real profitability targets based on your genre's KU read-through rate. The number Amazon won't show you.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">07</div>
+        <h3>Pricing Strategy</h3>
+        <p>Launch week pricing versus post-launch pricing. When to go wide, when to hold, when to discount.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">08</div>
+        <h3>30-Day Campaign Calendar</h3>
+        <p>Day-by-day action plan covering ad activation, keyword tier transitions, and budget scaling triggers.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">09</div>
+        <h3>Series Positioning</h3>
+        <p>How this book fits your series arc and how to use it as an entry point for read-through revenue.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-number">10</div>
+        <h3>Pre-Launch Checklist</h3>
+        <p>Everything you need to do before hitting publish — metadata, categories, pricing, and campaign setup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-label reveal">Pricing</div>
+    <h2 class="section-title reveal">One launch. One brief. One price.</h2>
+    <p class="section-desc reveal">No subscriptions. No recurring fees. Pay once, get everything you need for your next launch.</p>
+
+    <div class="price-card reveal">
+      <div class="price-amount">$197 <span>per launch</span></div>
+      <p class="price-subtitle">Generated in under an hour. Strategy that would take a week to build yourself.</p>
+
+      <div class="price-features">
+        <div class="price-feature">All 10 sections tailored to your book</div>
+        <div class="price-feature">KU-adjusted ACOS targets for your genre</div>
+        <div class="price-feature">Tiered keyword architecture with bid recommendations</div>
+        <div class="price-feature">Three blurb variants ready to A/B test</div>
+        <div class="price-feature">30-day campaign calendar with budget triggers</div>
+        <div class="price-feature">Category strategy ranked by rank velocity</div>
+        <div class="price-feature">Markdown export — copy into any tool</div>
+      </div>
+
+      <a href="#signup" class="price-cta">Get Started — Sign Up Below</a>
+      <p class="price-note">Reply to any email in the sequence to book your brief.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup-section" id="signup">
+  <div class="container">
+    <div class="section-label reveal">Get Started</div>
+    <h2 class="section-title reveal">Free launch strategy in your inbox</h2>
+    <p class="section-desc reveal">Five emails. KU-adjusted ACOS, tiered keyword sequencing, rank-velocity category selection. More strategy than most KDP courses teach in ten modules.</p>
+
+    <div class="signup-box reveal">
+      <h3>Join the list</h3>
+      <p>Get actionable launch strategy — and first access to book your $197 LaunchBrief.</p>
+
+      <!-- KIT FORM EMBED -->
+      <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+      <form action="https://app.kit.com/forms/9173391/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9173391" data-uid="3b0d961b0f" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;You're in. Check your inbox for your first launch strategy email.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800">
+        <div data-style="clean">
+          <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+          <div data-element="fields" data-stacked="true" class="seva-fields formkit-fields">
+            <div class="formkit-field">
+              <input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Your email address" required="" type="email" style="color: rgb(26, 22, 20); border-color: rgba(0,0,0,0.1); border-radius: 8px; font-weight: 400; background: #faf6f1;">
+            </div>
+            <button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(250, 246, 241); background-color: rgb(26, 22, 20); border-radius: 8px; font-weight: 600;">
+              <div class="formkit-spinner"><div></div><div></div><div></div></div>
+              <span>Send Me the Strategy →</span>
+            </button>
+          </div>
+        </div>
+      </form>
+      <!-- END KIT FORM -->
+
+      <p style="margin-top: 1rem; font-size: 0.78rem; color: var(--muted);">No spam. Unsubscribe anytime. Five emails, then occasional KDP strategy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 LaunchBrief. Built for KDP authors who take their launches seriously.</p>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
